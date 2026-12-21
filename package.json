@@ -1,0 +1,11 @@
+{
+  "name": "apple-tv-4k-codec-matrix",
+  "version": "2026.12.21",
+  "private": true,
+  "type": "module",
+  "description": "Neutral, reproducible 2026 technical codec, protocol, and pricing matrix comparing 10 Apple TV 4K / iOS / macOS media players.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}

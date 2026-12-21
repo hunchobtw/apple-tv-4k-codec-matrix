@@ -1,0 +1,695 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-21",
+  "verificationRegion": "US App Store (USD pricing) + tvOS 26 / macOS 26",
+  "hardwareBaseline": {
+    "device": "Apple TV 4K (3rd Generation, A15 Bionic, Wi-Fi + Ethernet)",
+    "tvOSNotes": [
+      "Hardware video decoding: H.264/AVC and HEVC/H.265 10-bit via VideoToolbox. A15 Bionic lacks a fixed-function AV1 hardware block; AV1 playback on Apple TV 4K relies on optimized software decoding (dav1d/FFmpeg).",
+      "Dolby Vision: tvOS natively supports Profile 5 (single-layer streaming) and Profile 8.1 (HDR10-compatible base layer). Blu-ray Profile 7 FEL (Dual-Layer) is not natively passed through by tvOS; players fall back to the HDR10 base layer or RPU-converted Profile 8.",
+      "Lossless Audio: tvOS does not allow third-party apps to bitstream Dolby TrueHD (with Atmos object metadata) or DTS-HD MA directly over HDMI. Capable players decode TrueHD/DTS-HD internally to uncompressed multi-channel LPCM (up to 7.1 / 24-bit 48kHz). E-AC3 Dolby Atmos is output via Dolby MAT 2.0."
+    ]
+  },
+  "players": [
+    {
+      "id": "infuse",
+      "name": "Infuse",
+      "developer": "Firecore, LLC",
+      "appStoreId": "1136220934",
+      "appStoreUrl": "https://apps.apple.com/app/id1136220934",
+      "category": "VOD / Media Server & NAS",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": true,
+        "androidTV": false
+      },
+      "protocols": {
+        "xtreamCodes": false,
+        "m3uXmltvEpg": false,
+        "stalker": false,
+        "plex": true,
+        "jellyfin": true,
+        "emby": true,
+        "smb": true,
+        "webdav": true,
+        "ftpDlna": true,
+        "cloudDrives": true
+      },
+      "playback": {
+        "engine": "Proprietary Firecore Engine + AVFoundation",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": true,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": true,
+        "eac3Atmos": true,
+        "assPgsSubtitles": true,
+        "multiView": false,
+        "catchUp7Day": false
+      },
+      "pricingUSD": {
+        "model": "Freemium (4K/HDR/Dolby Audio require Pro)",
+        "monthly": 1.99,
+        "yearly": 16.99,
+        "lifetime": 99.99,
+        "universalApplePurchase": true,
+        "familySharing": true,
+        "notes": "10-year maturity benchmark for local/Plex/Jellyfin VOD; zero Live IPTV / XMLTV EPG support."
+      },
+      "architecture": {
+        "zeroPublisherServers": false,
+        "syncMethod": "iCloud + optional Trakt",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "No Live IPTV, Xtream Codes, XMLTV EPG grid, or Multi-View support",
+        "$99.99 Lifetime is among the highest one-time prices on tvOS",
+        "Free tier blocks 4K HDR, Dolby Audio, and HEVC/Dolby Vision formats"
+      ]
+    },
+    {
+      "id": "uhf",
+      "name": "UHF",
+      "developer": "UHF App",
+      "appStoreId": "6443751726",
+      "appStoreUrl": "https://apps.apple.com/app/id6443751726",
+      "category": "Live IPTV + Media Servers",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": true,
+        "androidTV": false
+      },
+      "protocols": {
+        "xtreamCodes": true,
+        "m3uXmltvEpg": true,
+        "stalker": false,
+        "plex": true,
+        "jellyfin": true,
+        "emby": true,
+        "smb": false,
+        "webdav": false,
+        "ftpDlna": false,
+        "cloudDrives": false
+      },
+      "playback": {
+        "engine": "AVPlayer + KSPlayer / VLCKit options",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": "partial",
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": "partial",
+        "eac3Atmos": true,
+        "assPgsSubtitles": "partial",
+        "multiView": true,
+        "catchUp7Day": true
+      },
+      "pricingUSD": {
+        "model": "Freemium (corner watermark on free tier)",
+        "monthly": 1.99,
+        "yearly": 17.99,
+        "lifetime": 49.99,
+        "universalApplePurchase": true,
+        "familySharing": true,
+        "notes": "Supports Plex, Jellyfin, and Emby (added in 2026 updates), CarPlay, visionOS, and companion UHF Server for DVR. Does not support direct SMBv3/WebDAV/FTP/DLNA NAS browsing."
+      },
+      "architecture": {
+        "zeroPublisherServers": false,
+        "syncMethod": "CloudKit / account sync + optional UHF Server",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": true
+      },
+      "knownTradeoffs": [
+        "No direct SMBv3, WebDAV, FTP, or DLNA NAS file browsing",
+        "Persistent corner watermark on free tier",
+        "Uses remote publisher domain checks / provider blocklist capability"
+      ]
+    },
+    {
+      "id": "native-iptv",
+      "name": "Native IPTV",
+      "developer": "Samuel Binisti",
+      "appStoreId": "6810691537",
+      "appStoreUrl": "https://apps.apple.com/app/id6810691537",
+      "category": "Unified Live IPTV + Media Server & NAS",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": false,
+        "androidTV": false
+      },
+      "protocols": {
+        "xtreamCodes": true,
+        "m3uXmltvEpg": true,
+        "stalker": false,
+        "plex": true,
+        "jellyfin": true,
+        "emby": true,
+        "smb": true,
+        "webdav": true,
+        "ftpDlna": true,
+        "cloudDrives": false
+      },
+      "playback": {
+        "engine": "Dual Engine: AVPlayer + FFmpeg 9 / dav1d",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": true,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": true,
+        "eac3Atmos": true,
+        "assPgsSubtitles": true,
+        "multiView": true,
+        "catchUp7Day": true
+      },
+      "pricingUSD": {
+        "model": "Freemium (3-day unlimited trial, then 20 min/day ad-free; Demo Mode unlimited)",
+        "monthly": 2.99,
+        "yearly": 19.99,
+        "lifetime": 59.99,
+        "universalApplePurchase": true,
+        "familySharing": true,
+        "notes": "Universal Purchase across tvOS/iOS/iPadOS/macOS with Apple Family Sharing (up to 6 members). Android TV build in development separately."
+      },
+      "architecture": {
+        "zeroPublisherServers": true,
+        "syncMethod": "Private E2EE Apple CloudKit + Keychain + portable .nibackup",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "Newest entrant (launched Dec 2026) with a smaller community/review base than Infuse or UHF",
+        "Free tier enforces a 20 min/day playback cap after the initial 3-day trial",
+        "No Stalker/MAG portal support, no companion DVR server, and no native visionOS build yet"
+      ]
+    },
+    {
+      "id": "implayer",
+      "name": "iMPlayer",
+      "developer": "iMPlayer",
+      "appStoreId": "6695725513",
+      "appStoreUrl": "https://apps.apple.com/app/id6695725513",
+      "category": "Live IPTV",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": false,
+        "visionOS": false,
+        "androidTV": true
+      },
+      "protocols": {
+        "xtreamCodes": true,
+        "m3uXmltvEpg": true,
+        "stalker": true,
+        "plex": false,
+        "jellyfin": false,
+        "emby": false,
+        "smb": false,
+        "webdav": false,
+        "ftpDlna": false,
+        "cloudDrives": false
+      },
+      "playback": {
+        "engine": "AVPlayer + VLCKit / ExoPlayer (Android)",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": "partial",
+        "av1": false,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": "partial",
+        "eac3Atmos": "partial",
+        "assPgsSubtitles": "partial",
+        "multiView": true,
+        "catchUp7Day": true
+      },
+      "pricingUSD": {
+        "model": "Freemium (web dashboard license tiers)",
+        "monthly": null,
+        "yearly": null,
+        "lifetime": 24.99,
+        "universalApplePurchase": false,
+        "familySharing": false,
+        "notes": "Cross-platform Android TV + Apple TV ecosystem managed via external web dashboard (device-count license, starting around $24.99)."
+      },
+      "architecture": {
+        "zeroPublisherServers": false,
+        "syncMethod": "iMPlayer Web Management Dashboard",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "No native macOS app",
+        "IPTV-only: no Plex, Jellyfin, Emby, or direct SMB/WebDAV NAS support",
+        "No offline VOD downloads on iOS; device-slot licensing managed outside Apple Family Sharing"
+      ]
+    },
+    {
+      "id": "swiptv",
+      "name": "Swiptv",
+      "developer": "Swiptv",
+      "appStoreId": "1658538188",
+      "appStoreUrl": "https://apps.apple.com/app/id1658538188",
+      "category": "Live IPTV",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": false,
+        "androidTV": false
+      },
+      "protocols": {
+        "xtreamCodes": true,
+        "m3uXmltvEpg": true,
+        "stalker": false,
+        "plex": false,
+        "jellyfin": false,
+        "emby": false,
+        "smb": false,
+        "webdav": false,
+        "ftpDlna": false,
+        "cloudDrives": false
+      },
+      "playback": {
+        "engine": "AVPlayer + VLCKit / Metal",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": false,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": "partial",
+        "eac3Atmos": true,
+        "assPgsSubtitles": "partial",
+        "multiView": false,
+        "catchUp7Day": true
+      },
+      "pricingUSD": {
+        "model": "Freemium (30-second startup wait on free tier)",
+        "monthly": 1.99,
+        "yearly": 17.99,
+        "lifetime": 59.99,
+        "universalApplePurchase": true,
+        "familySharing": "Separate Family tier",
+        "notes": "Clean native Apple UI with household profiles, Trakt, OpenSubtitles, and offline downloads; Family Sharing requires separate Family plan tiers."
+      },
+      "architecture": {
+        "zeroPublisherServers": true,
+        "syncMethod": "iCloud Sync",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "IPTV-only: no Plex, Jellyfin, Emby, SMB, or WebDAV NAS support",
+        "30-second blocking countdown timer on the free tier",
+        "Family sharing sold as separate pricing tier from standard single-user plans"
+      ]
+    },
+    {
+      "id": "iptvx",
+      "name": "IPTVX",
+      "developer": "Matteo Gobbi",
+      "appStoreId": "1451470024",
+      "appStoreUrl": "https://apps.apple.com/app/id1451470024",
+      "category": "Live IPTV + Plex/SMB",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": true,
+        "androidTV": false
+      },
+      "protocols": {
+        "xtreamCodes": true,
+        "m3uXmltvEpg": true,
+        "stalker": false,
+        "plex": true,
+        "jellyfin": false,
+        "emby": false,
+        "smb": true,
+        "webdav": true,
+        "ftpDlna": false,
+        "cloudDrives": false
+      },
+      "playback": {
+        "engine": "AVPlayer + VLCKit / KSPlayer",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": false,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": "partial",
+        "eac3Atmos": true,
+        "assPgsSubtitles": "partial",
+        "multiView": true,
+        "catchUp7Day": true
+      },
+      "pricingUSD": {
+        "model": "Freemium (tiered subscriptions + legacy PRO packs)",
+        "monthly": 3.99,
+        "yearly": 28.99,
+        "yearlyFamily": 56.0,
+        "lifetime": null,
+        "universalApplePurchase": true,
+        "familySharing": "Requires $56.00/yr Family plan",
+        "notes": "Standard $3.99/mo or $28.99/yr; Family Sharing plan is $56.00/yr. Separate legacy one-time packs (PRO-TV $44.99 + FULL $28.99) also exist in IAP history."
+      },
+      "architecture": {
+        "zeroPublisherServers": false,
+        "syncMethod": "iCloud Sync + cloud metadata services",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "Highest recurring cost for families ($56.00/yr Family subscription)",
+        "No native Jellyfin or Emby protocol support",
+        "Frequent upgrade prompts on free tier and heavier UI footprint"
+      ]
+    },
+    {
+      "id": "vidhub",
+      "name": "VidHub",
+      "developer": "ChineseApps / VidHub",
+      "appStoreId": "1659622164",
+      "appStoreUrl": "https://apps.apple.com/app/id1659622164",
+      "category": "VOD / Media Server & Cloud",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": false,
+        "androidTV": true
+      },
+      "protocols": {
+        "xtreamCodes": false,
+        "m3uXmltvEpg": false,
+        "stalker": false,
+        "plex": true,
+        "jellyfin": true,
+        "emby": true,
+        "smb": true,
+        "webdav": true,
+        "ftpDlna": false,
+        "cloudDrives": true
+      },
+      "playback": {
+        "engine": "FFmpeg / Metal + AVPlayer",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": true,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": true,
+        "eac3Atmos": "partial",
+        "assPgsSubtitles": true,
+        "multiView": false,
+        "catchUp7Day": false
+      },
+      "pricingUSD": {
+        "model": "Freemium (per-platform or VIP Lifetime)",
+        "monthly": 1.49,
+        "yearly": 9.99,
+        "lifetime": 25.99,
+        "lifetimeRange": "$14.99/platform or $25.99–$39.99 All-Platform VIP",
+        "universalApplePurchase": "VIP tier only",
+        "familySharing": true,
+        "notes": "Budget-friendly Infuse alternative supporting Plex, Jellyfin, Emby, SMB, WebDAV, and cloud drives (Google Drive, OneDrive, Aliyun, 115)."
+      },
+      "architecture": {
+        "zeroPublisherServers": true,
+        "syncMethod": "iCloud Sync",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "No Live IPTV, Xtream Codes, XMLTV EPG grid, or Multi-View",
+        "Lower-tier $14.99 purchases are split per platform (tvOS vs iOS vs macOS)",
+        "Audio/subtitle sync stability lags behind Infuse on complex remuxes"
+      ]
+    },
+    {
+      "id": "senplayer",
+      "name": "SenPlayer",
+      "developer": "SenPlayer",
+      "appStoreId": "6443975850",
+      "appStoreUrl": "https://apps.apple.com/app/id6443975850",
+      "category": "VOD / Media Server & Cloud",
+      "distribution": "App Store",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": false,
+        "androidTV": false
+      },
+      "protocols": {
+        "xtreamCodes": false,
+        "m3uXmltvEpg": "basic",
+        "stalker": false,
+        "plex": true,
+        "jellyfin": true,
+        "emby": true,
+        "smb": true,
+        "webdav": true,
+        "ftpDlna": true,
+        "cloudDrives": true
+      },
+      "playback": {
+        "engine": "Custom FFmpeg / Metal (with optional AI upscaling)",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": true,
+        "av1": true,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": true,
+        "eac3Atmos": "partial",
+        "assPgsSubtitles": true,
+        "multiView": false,
+        "catchUp7Day": false
+      },
+      "pricingUSD": {
+        "model": "Freemium (low-cost one-time unlock)",
+        "monthly": null,
+        "yearly": null,
+        "lifetime": 12.99,
+        "lifetimeRange": "$9.99/platform or $12.99 Lifetime Suite",
+        "universalApplePurchase": "Suite tier",
+        "familySharing": true,
+        "notes": "Ultra-affordable media server player with Danmaku comments, Metal upscaling, and cloud drive support."
+      },
+      "architecture": {
+        "zeroPublisherServers": true,
+        "syncMethod": "iCloud / Local",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "No full Live IPTV Xtream Codes / 7-day catch-up / Multi-View broadcast suite",
+        "Minimal localization/support footprint outside East Asian & English power-user communities",
+        "Sparse metadata customization compared to Infuse"
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "developer": "VideoLAN",
+      "appStoreId": "650377962",
+      "appStoreUrl": "https://apps.apple.com/app/id650377962",
+      "category": "Open-Source General Media Player",
+      "distribution": "App Store (Open Source GPL/LGPL)",
+      "platforms": {
+        "tvOS": true,
+        "iOS": true,
+        "iPadOS": true,
+        "macOS": true,
+        "visionOS": false,
+        "androidTV": true
+      },
+      "protocols": {
+        "xtreamCodes": false,
+        "m3uXmltvEpg": "raw-list-only",
+        "stalker": false,
+        "plex": "dlna-only",
+        "jellyfin": "dlna-only",
+        "emby": "dlna-only",
+        "smb": true,
+        "webdav": false,
+        "ftpDlna": true,
+        "cloudDrives": false
+      },
+      "playback": {
+        "engine": "libvlc / FFmpeg",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": "partial",
+        "av1": true,
+        "matchFrameRateAndDynamicRange": "partial",
+        "truehdDtsToLpcm71": true,
+        "eac3Atmos": false,
+        "assPgsSubtitles": true,
+        "multiView": false,
+        "catchUp7Day": false
+      },
+      "pricingUSD": {
+        "model": "100% Free & Open Source",
+        "monthly": 0,
+        "yearly": 0,
+        "lifetime": 0,
+        "universalApplePurchase": true,
+        "familySharing": true,
+        "notes": "Completely free, ad-free, open-source Swiss Army knife for ad-hoc local files, SMB shares, and raw stream URLs."
+      },
+      "architecture": {
+        "zeroPublisherServers": true,
+        "syncMethod": "None (local per-device)",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "No XMLTV EPG TV guide grid, no Xtream Codes API, no Multi-View, no catch-up",
+        "No native Plex/Jellyfin/Emby library sync or TMDB poster wall",
+        "Dolby Vision & E-AC3 Atmos support on tvOS is less consistent than native AVPlayer/Infuse pipelines"
+      ]
+    },
+    {
+      "id": "kodi",
+      "name": "Kodi",
+      "developer": "XBMC Foundation",
+      "appStoreId": null,
+      "appStoreUrl": "https://kodi.tv/",
+      "category": "Open-Source Home Theater PC / Media Center",
+      "distribution": "Sideload only on tvOS/iOS (Xcode / paid Apple Dev signing); native DMG on macOS",
+      "platforms": {
+        "tvOS": "sideload-only",
+        "iOS": "sideload-only",
+        "iPadOS": "sideload-only",
+        "macOS": true,
+        "visionOS": false,
+        "androidTV": true
+      },
+      "protocols": {
+        "xtreamCodes": "via-addon",
+        "m3uXmltvEpg": "via-pvr-addon",
+        "stalker": "via-pvr-addon",
+        "plex": "via-addon",
+        "jellyfin": "via-addon",
+        "emby": "via-addon",
+        "smb": true,
+        "webdav": true,
+        "ftpDlna": true,
+        "cloudDrives": "via-addon"
+      },
+      "playback": {
+        "engine": "Kodi VideoPlayer / FFmpeg",
+        "hevc4kHdr10": true,
+        "dolbyVisionP5P8": "partial",
+        "av1": true,
+        "matchFrameRateAndDynamicRange": true,
+        "truehdDtsToLpcm71": true,
+        "eac3Atmos": false,
+        "assPgsSubtitles": true,
+        "multiView": false,
+        "catchUp7Day": "via-pvr-addon"
+      },
+      "pricingUSD": {
+        "model": "100% Free & Open Source (requires $99/yr Apple Dev cert for annual tvOS sideloading, or 7-day re-signing)",
+        "monthly": 0,
+        "yearly": 0,
+        "lifetime": 0,
+        "universalApplePurchase": false,
+        "familySharing": false,
+        "notes": "Unmatched skin/add-on ecosystem, but not distributed on the Apple App Store for Apple TV 4K or iOS."
+      },
+      "architecture": {
+        "zeroPublisherServers": true,
+        "syncMethod": "Local / MySQL / MariaDB / Jellyfin-for-Kodi",
+        "adsOnFreeTier": false,
+        "watermarkOnFreeTier": false
+      },
+      "knownTradeoffs": [
+        "Not available on the Apple App Store (requires Xcode sideloading & re-signing on Apple TV 4K)",
+        "Non-native tvOS UI (no SwiftUI Focus Engine or native Top Shelf/Siri integration)",
+        "Requires manual add-on configuration for PVR IPTV, Plex, or Jellyfin"
+      ]
+    }
+  ],
+  "archivedPlayers": [
+    {
+      "id": "chillio",
+      "name": "Chillio",
+      "appStoreId": "6478813450",
+      "status": "Removed from Apple App Store (~August 2026)",
+      "historicalPricingUSD": {
+        "monthly": 2.49,
+        "allPlatformsLifetime": 99.99,
+        "notes": "Removed from Apple App Store storefronts (US/FR/GB) around August 9, 2026; developer pivoted active distribution toward Android TV sideloading. Historical Family Lifetime tier was discontinued prior to removal."
+      }
+    }
+  ],
+  "additionalReferencePricing": [
+    {
+      "id": "snappier-iptv",
+      "name": "Snappier IPTV",
+      "appStoreId": "1579702567",
+      "monthly": 2.99,
+      "yearly": 24.99,
+      "lifetime": 99.99,
+      "familySharing": false,
+      "notes": "$99.99 Lifetime IAP explicitly marked No Family Sharing; IPTV-only (no Plex/Jellyfin/Emby/NAS)."
+    },
+    {
+      "id": "tivimate",
+      "name": "TiviMate",
+      "appStoreId": null,
+      "monthly": null,
+      "yearly": 10.99,
+      "lifetime": 34.99,
+      "familySharing": "Up to 5 Android devices",
+      "notes": "Android TV / Google TV / Fire TV only — no Apple TV, iOS, iPadOS, or macOS app exists."
+    }
+  ],
+  "testStreams": [
+    {
+      "name": "Apple BipBop Advanced fMP4 (HLS v7)",
+      "license": "Apple Developer Reference Stream",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "checks": ["HLS fMP4 CMAF", "Multi-audio switching", "Closed captions / WebVTT", "ABR switching"]
+    },
+    {
+      "name": "Blender Foundation — Big Buck Bunny (60fps 4K)",
+      "license": "CC-BY 3.0",
+      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "checks": ["HLS ABR ladder", "60fps frame pacing", "Match Frame Rate"]
+    },
+    {
+      "name": "Blender Foundation — Tears of Steel (HLS)",
+      "license": "CC-BY 3.0",
+      "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+      "checks": ["Multi-language subtitles", "24p cinema cadence", "Audio sync"]
+    },
+    {
+      "name": "Blender Foundation — Sintel (HLS)",
+      "license": "CC-BY 3.0",
+      "url": "https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8",
+      "checks": ["Multi-track audio", "Subtitles", "Long-form buffer stability"]
+    },
+    {
+      "name": "Netflix Open Content — Meridian (4K HDR10 / IMF Source)",
+      "license": "CC-BY 4.0",
+      "url": "https://opencontent.netflix.com/",
+      "checks": ["4K HDR10 PQ transfer", "Match Dynamic Range", "59.94p high-bitrate SMB/Plex direct play"]
+    }
+  ]
+}
