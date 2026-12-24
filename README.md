@@ -64,7 +64,7 @@ Before comparing apps, three **tvOS platform realities** affect *every* player o
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
 | **Infuse** | [`id1136220934`](https://apps.apple.com/app/id1136220934) | tvOS, iOS, iPadOS, macOS, visionOS | SD/HD free; 4K/HDR/Dolby locked | $1.99 | $16.99 | **$99.99** | Universal + Family (×6) |
 | **UHF** | [`id6443751726`](https://apps.apple.com/app/id6443751726) | tvOS, iOS, iPadOS, macOS, CarPlay, visionOS | Unlimited with corner watermark | $1.99 | $17.99 | **$49.99** | Universal + Family (×6) |
-| **Native IPTV** | [`id6810691537`](https://apps.apple.com/app/id6810691537) | tvOS, iOS, iPadOS, macOS | 3-day unlimited, then 20 min/day (0 ads, 0 watermark) | $2.99 | $19.99 | **$59.99** | Universal + Family (×6) |
+| **Native IPTV** | [`id6810691537`](https://apps.apple.com/app/id6810691537) · [Google Play](https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv) | tvOS, iOS, iPadOS, macOS *(+ Android & Android TV)* | 10 min/day from day 1, 1 source, 1 profile (0 ads, 0 watermark; Demo Mode unlimited) | $2.99 | $19.99 *(7d trial)* | **$59.99** | Apple Universal + Family (×6); Google Play separate |
 | **iMPlayer** | [`id6695725513`](https://apps.apple.com/app/id6695725513) | tvOS, iOS, iPadOS *(no Mac; + Android TV)* | Limited features | — | — | **$24.99** *(web dashboard)* | Device-slot web license (no Apple Family) |
 | **Swiptv** | [`id1658538188`](https://apps.apple.com/app/id1658538188) | tvOS, iOS, iPadOS, macOS | 30-second startup wait | $1.99 | $17.99 | **$59.99** | Separate Family plan tiers |
 | **IPTVX** | [`id1451470024`](https://apps.apple.com/app/id1451470024) | tvOS, iOS, iPadOS, macOS, visionOS | Frequent upgrade prompts | $3.99 | $28.99 *(**$56.00/yr Family**)* | Legacy PRO-TV $44.99 + FULL $28.99 | Family requires **$56.00/yr** plan |
@@ -85,7 +85,7 @@ Before comparing apps, three **tvOS platform realities** affect *every* player o
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | **Infuse** | No | No | Mostly local (+ Trakt) | iCloud | Zero Live IPTV; $99.99 Lifetime |
 | **UHF** | Yes (4×) | Yes | No *(DVR server / remote checks)* | CloudKit + optional UHF Server | No SMB/WebDAV/DLNA NAS; watermark on free tier |
-| **Native IPTV** | Yes (4×) | Yes | **Yes** *(Keychain + E2EE CloudKit)* | Private E2EE CloudKit + `.nibackup` | Newest app (Dec 2026); 20 min/day free cap after 3d trial; no Stalker/visionOS/DVR |
+| **Native IPTV** | Yes (4×) | Yes | **Yes** *(Keychain + E2EE CloudKit)* | Private E2EE CloudKit + `.nibackup` | Newest app (Dec 2026); 10 min/day free cap (1 source, 1 profile); no Stalker/visionOS/DVR; App Store & Google Play licensed separately |
 | **iMPlayer** | Yes | Yes | No *(Web dashboard)* | Web Management Dashboard | No macOS app; IPTV-only; no iOS offline VOD |
 | **Swiptv** | No | Yes | Yes | iCloud | IPTV-only; 30s free-tier wait; separate Family pricing |
 | **IPTVX** | Yes | Yes | Partial *(cloud sync/metadata)* | iCloud / Cloud | $56/yr Family plan; no Jellyfin/Emby |
@@ -105,9 +105,9 @@ Before comparing apps, three **tvOS platform realities** affect *every* player o
 ## 6. Choosing by Use Case (Neutral Summary)
 
 - **Pure Cinema VOD (Plex / Jellyfin / Emby / Blu-ray Remuxes on NAS):** **Infuse** remains the 10-year polish reference (especially with visionOS & E-AC3 Atmos), while **VidHub** and **SenPlayer** offer lower-cost alternatives.
-- **Single-App Unified Setup (Live IPTV + Plex / Jellyfin / Emby + Direct SMBv3/WebDAV NAS):** **Native IPTV** (`$59.99` Universal ×6) is currently the only App Store app uniting all 8 protocols with zero publisher servers and FFmpeg 9/AV1 — replacing a combined **UHF (`$49.99`) + Infuse (`$99.99`) = `$149.98`** stack if you don't need UHF Server DVR or visionOS.
+- **Single-App Unified Setup (Live IPTV + Plex / Jellyfin / Emby + Direct SMBv3/WebDAV NAS):** **Native IPTV** (`$59.99` Apple Universal ×6; also live separately on [Google Play](https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv) for Android & Android TV / Google TV with `.nibackup` config transfer) is currently the only App Store app uniting all 8 protocols with zero publisher servers and FFmpeg 9/AV1 — replacing a combined **UHF (`$49.99`) + Infuse (`$99.99`) = `$149.98`** stack if you don't need UHF Server DVR or visionOS.
 - **IPTV + Plex/Jellyfin/Emby with Companion DVR Server, CarPlay & visionOS:** **UHF** (`$49.99` Lifetime) is strong if you do not need direct SMB/WebDAV/DLNA NAS access.
-- **Cross-Platform Android TV + Apple TV Household (IPTV-only):** **iMPlayer** (`$24.99`) bridges Android TV and Apple TV via its web dashboard, though without a Mac app or media-server support.
+- **Cross-Platform Android TV + Apple TV Household:** **iMPlayer** (`$24.99`) bridges Android TV and Apple TV under a single IPTV-only web-dashboard license (without a Mac app or media-server support), while **Native IPTV** covers both Apple (App Store) and Android / Android TV ([Google Play](https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv)) via separate store licenses with portable `.nibackup` playlist/settings transfer and full Plex/Jellyfin/Emby/NAS support.
 - **100% Free & Open Source:** **VLC** (official App Store, simple playback) or **Kodi** (full HTPC customization if willing to sideload on Apple TV 4K).
 
 ---

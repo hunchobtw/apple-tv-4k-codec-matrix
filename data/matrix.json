@@ -139,15 +139,16 @@
       "developer": "Samuel Binisti",
       "appStoreId": "6810691537",
       "appStoreUrl": "https://apps.apple.com/app/id6810691537",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv",
       "category": "Unified Live IPTV + Media Server & NAS",
-      "distribution": "App Store",
+      "distribution": "App Store + Google Play",
       "platforms": {
         "tvOS": true,
         "iOS": true,
         "iPadOS": true,
         "macOS": true,
         "visionOS": false,
-        "androidTV": false
+        "androidTV": true
       },
       "protocols": {
         "xtreamCodes": true,
@@ -174,13 +175,13 @@
         "catchUp7Day": true
       },
       "pricingUSD": {
-        "model": "Freemium (3-day unlimited trial, then 20 min/day ad-free; Demo Mode unlimited)",
+        "model": "Freemium (10 min/day ad-free from day 1, 1 source, 1 profile; Demo Mode unlimited; 7-day free trial on Yearly Pro)",
         "monthly": 2.99,
         "yearly": 19.99,
         "lifetime": 59.99,
         "universalApplePurchase": true,
         "familySharing": true,
-        "notes": "Universal Purchase across tvOS/iOS/iPadOS/macOS with Apple Family Sharing (up to 6 members). Android TV build in development separately."
+        "notes": "Apple Universal Purchase across tvOS/iOS/iPadOS/macOS with Apple Family Sharing (up to 6 members; 7-day free trial on Yearly). Android, Android TV & Google TV are live separately on Google Play (https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv); .nibackup transfers playlists and settings across ecosystems."
       },
       "architecture": {
         "zeroPublisherServers": true,
@@ -190,8 +191,8 @@
       },
       "knownTradeoffs": [
         "Newest entrant (launched Dec 2026) with a smaller community/review base than Infuse or UHF",
-        "Free tier enforces a 20 min/day playback cap after the initial 3-day trial",
-        "No Stalker/MAG portal support, no companion DVR server, and no native visionOS build yet"
+        "Free tier enforces a 10 min/day playback cap from day 1 (1 source, 1 profile; unlimited Demo Mode)",
+        "No Stalker/MAG portal support, no companion DVR server, and no native visionOS build yet; Apple App Store and Google Play purchases are managed separately per store"
       ]
     },
     {
