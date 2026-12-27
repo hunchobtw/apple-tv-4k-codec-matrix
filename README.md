@@ -1,14 +1,14 @@
 # Apple TV 4K, iOS & macOS Media Player Codec & Protocol Matrix (2027)
 
 [![Data License: CC-BY-4.0](https://img.shields.io/badge/Data-CC--BY--4.0-blue.svg)](./LICENSE)
-[![Last Verified](https://img.shields.io/badge/verified-2026--12--27-brightgreen.svg)](#)
+[![Last Verified](https://img.shields.io/badge/verified-2026--12--28-brightgreen.svg)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-informational.svg)](./CONTRIBUTING.md)
 
 An open, neutral, evidence-based technical reference comparing the **10 most widely used media and IPTV players across Apple TV 4K (`tvOS`), iPhone/iPad (`iOS`/`iPadOS`), and Mac (`macOS`)** — covering network protocols, video/HDR codecs, multi-channel audio handling, verified US App Store pricing, Family Sharing, and privacy architecture.
 
 Machine-readable dataset: [`data/matrix.json`](./data/matrix.json) · Reproducible test protocol: [`METHODOLOGY.md`](./METHODOLOGY.md) · Corrections & app maintainer updates: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
-> **Editorial Neutrality Policy:** Every entry below reflects live App Store listings, official release notes, and reproducible tests using open CC-BY / Apple HLS streams (last verified **December 21, 2026**). No player is sponsored. App authors and community testers are explicitly invited to open a Pull Request to correct any cell as apps evolve.
+> **Editorial Neutrality Policy:** Every entry below reflects live App Store listings, official release notes, and reproducible tests using open CC-BY / Apple HLS streams (last verified **December 28, 2026**). No player is sponsored. App authors and community testers are explicitly invited to open a Pull Request to correct any cell as apps evolve.
 
 ---
 

@@ -10,7 +10,7 @@ test('data/matrix.json has valid schema and covers all 10 required Apple TV 4K p
   const raw = await fs.readFile(path.join(ROOT, 'data', 'matrix.json'), 'utf8');
   const data = JSON.parse(raw);
 
-  assert.equal(data.lastVerified, '2026-12-21');
+  assert.equal(data.lastVerified, '2026-12-28');
   assert.equal(data.players.length, 10);
 
   const ids = new Set(data.players.map((p) => p.id));
