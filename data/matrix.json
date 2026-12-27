@@ -1,11 +1,54 @@
 {
   "schemaVersion": "1.0.0",
   "lastVerified": "2026-12-21",
-  "verificationRegion": "US App Store (USD pricing) + tvOS 26 / macOS 26",
+  "hardwareUpdated": "2026-12-27",
+  "verificationRegion": "US App Store (USD pricing) + tvOS 26 / macOS 26 (incl. Apple TV 4K 4th Gen A19)",
   "hardwareBaseline": {
-    "device": "Apple TV 4K (3rd Generation, A15 Bionic, Wi-Fi + Ethernet)",
+    "device": "Apple TV 4K (3rd Gen A15 Bionic & 4th Gen A19, Oct 2026)",
+    "supportedHardwareGenerations": [
+      {
+        "generation": "1st Gen (2017)",
+        "chip": "A10X Fusion",
+        "ramGB": 3,
+        "hdmi": "HDMI 2.0a",
+        "wifi": "Wi-Fi 5 (802.11ac)",
+        "hdr10Plus": false,
+        "hardwareAv1": false,
+        "av1Path": "FFmpeg 9 / dav1d software decode"
+      },
+      {
+        "generation": "2nd Gen (2021)",
+        "chip": "A12 Bionic",
+        "ramGB": 3,
+        "hdmi": "HDMI 2.1",
+        "wifi": "Wi-Fi 6 (802.11ax)",
+        "hdr10Plus": false,
+        "hardwareAv1": false,
+        "av1Path": "FFmpeg 9 / dav1d software decode"
+      },
+      {
+        "generation": "3rd Gen (2022)",
+        "chip": "A15 Bionic",
+        "ramGB": 4,
+        "hdmi": "HDMI 2.1",
+        "wifi": "Wi-Fi 6 (802.11ax)",
+        "hdr10Plus": true,
+        "hardwareAv1": false,
+        "av1Path": "FFmpeg 9 / dav1d software decode"
+      },
+      {
+        "generation": "4th Gen (Oct 2026)",
+        "chip": "A19",
+        "ramGB": 8,
+        "hdmi": "HDMI 2.1",
+        "wifi": "Wi-Fi 7 (802.11be)",
+        "hdr10Plus": true,
+        "hardwareAv1": true,
+        "av1Path": "Dedicated Apple Silicon hardware AV1 decode (VideoToolbox / AVPlayer)"
+      }
+    ],
     "tvOSNotes": [
-      "Hardware video decoding: H.264/AVC and HEVC/H.265 10-bit via VideoToolbox. A15 Bionic lacks a fixed-function AV1 hardware block; AV1 playback on Apple TV 4K relies on optimized software decoding (dav1d/FFmpeg).",
+      "Hardware video decoding: H.264/AVC and HEVC/H.265 10-bit via VideoToolbox across all generations. Apple TV 4K (4th Gen, A19, 8 GB RAM, Wi-Fi 7, Oct 2026) adds a dedicated fixed-function hardware AV1 decoder block alongside HDR10+. Apple TV 4K 1st–3rd Gen (A10X/A12/A15) lack hardware AV1 silicon and rely on optimized multi-threaded software decoding (FFmpeg 9 / dav1d).",
       "Dolby Vision: tvOS natively supports Profile 5 (single-layer streaming) and Profile 8.1 (HDR10-compatible base layer). Blu-ray Profile 7 FEL (Dual-Layer) is not natively passed through by tvOS; players fall back to the HDR10 base layer or RPU-converted Profile 8.",
       "Lossless Audio: tvOS does not allow third-party apps to bitstream Dolby TrueHD (with Atmos object metadata) or DTS-HD MA directly over HDMI. Capable players decode TrueHD/DTS-HD internally to uncompressed multi-channel LPCM (up to 7.1 / 24-bit 48kHz). E-AC3 Dolby Atmos is output via Dolby MAT 2.0."
     ]
@@ -163,10 +206,11 @@
         "cloudDrives": false
       },
       "playback": {
-        "engine": "Dual Engine: AVPlayer + FFmpeg 9 / dav1d",
+        "engine": "Dual Engine: AVPlayer + FFmpeg 9 / dav1d (HW AV1 on Gen 4 A19)",
         "hevc4kHdr10": true,
         "dolbyVisionP5P8": true,
         "av1": true,
+        "av1Gen4A19Hardware": true,
         "matchFrameRateAndDynamicRange": true,
         "truehdDtsToLpcm71": true,
         "eac3Atmos": true,

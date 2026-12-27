@@ -1,7 +1,7 @@
-# Apple TV 4K, iOS & macOS Media Player Codec & Protocol Matrix (2026)
+# Apple TV 4K, iOS & macOS Media Player Codec & Protocol Matrix (2027)
 
 [![Data License: CC-BY-4.0](https://img.shields.io/badge/Data-CC--BY--4.0-blue.svg)](./LICENSE)
-[![Last Verified](https://img.shields.io/badge/verified-2026--12--21-brightgreen.svg)](#)
+[![Last Verified](https://img.shields.io/badge/verified-2026--12--27-brightgreen.svg)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-informational.svg)](./CONTRIBUTING.md)
 
 An open, neutral, evidence-based technical reference comparing the **10 most widely used media and IPTV players across Apple TV 4K (`tvOS`), iPhone/iPad (`iOS`/`iPadOS`), and Mac (`macOS`)** — covering network protocols, video/HDR codecs, multi-channel audio handling, verified US App Store pricing, Family Sharing, and privacy architecture.
@@ -12,11 +12,18 @@ Machine-readable dataset: [`data/matrix.json`](./data/matrix.json) · Reproducib
 
 ---
 
-## Apple TV 4K Hardware & tvOS Platform Baseline
+## Apple TV 4K Hardware & tvOS Platform Baseline (Gen 1–4 A19)
 
-Before comparing apps, three **tvOS platform realities** affect *every* player on Apple TV 4K (3rd Gen, A15 Bionic):
+| Apple TV 4K Model | Chip | RAM | Wireless / HDMI | HDR10+ | AV1 Decoding Path |
+| :--- | :--- | :---: | :--- | :---: | :--- |
+| **Apple TV 4K (1st Gen, 2017)** | A10X Fusion | 3 GB | Wi-Fi 5 · HDMI 2.0a | No | Software (`FFmpeg 9` / `dav1d`) |
+| **Apple TV 4K (2nd Gen, 2021)** | A12 Bionic | 3 GB | Wi-Fi 6 · HDMI 2.1 | No | Software (`FFmpeg 9` / `dav1d`) |
+| **Apple TV 4K (3rd Gen, 2022)** | A15 Bionic | 4 GB | Wi-Fi 6 · HDMI 2.1 | **Yes** | Software (`FFmpeg 9` / `dav1d`) |
+| **Apple TV 4K (4th Gen, Oct 2026)** | **A19** | **8 GB** | **Wi-Fi 7** · HDMI 2.1 | **Yes** | **Dedicated Hardware AV1 (Native)** |
 
-1. **AV1 Decoding:** The A15 Bionic chip does not include a fixed-function AV1 hardware decoder block. Players supporting AV1 on Apple TV 4K decode it via multi-threaded software (`dav1d` / FFmpeg).
+Before comparing apps, three **tvOS platform realities** affect *every* player across Apple TV 4K generations:
+
+1. **AV1 Decoding (Gen 4 A19 Hardware vs Gen 1–3 Software):** **Apple TV 4K (4th Gen, A19, Oct 2026)** introduces a dedicated fixed-function **hardware AV1 decoder** alongside 8 GB RAM and Wi-Fi 7, allowing native low-power 4K AV1 playback. Earlier **Apple TV 4K (1st–3rd Gen, A10X/A12/A15)** models lack hardware AV1 silicon and rely on multi-threaded software decoding (`dav1d` / FFmpeg 9).
 2. **Dolby Vision Profiles:** tvOS supports **Profile 5** (streaming single-layer) and **Profile 8.1** (HDR10 base layer + RPU). Blu-ray **Profile 7 FEL** dual-layer discs cannot pass through the enhancement layer natively on tvOS; players fall back to HDR10 or RPU-mapped Profile 8.
 3. **Lossless Multi-Channel Audio (TrueHD / DTS-HD MA):** tvOS blocks third-party HDMI audio bitstream passthrough for lossless TrueHD Atmos and DTS-HD MA. High-end players decode AC3, E-AC3, DTS, DTS-HD MA, and Dolby TrueHD internally into uncompressed **multi-channel LPCM (up to 7.1)** over HDMI eARC. Lossy **E-AC3 Dolby Atmos** is delivered via Apple's **Dolby MAT 2.0** pipeline.
 
@@ -41,9 +48,9 @@ Before comparing apps, three **tvOS platform realities** affect *every* player o
 
 ---
 
-## 2. Video Codec, HDR & Audio Matrix (Apple TV 4K)
+## 2. Video Codec, HDR & Audio Matrix (Apple TV 4K Gen 1–4 A19)
 
-| Player | Playback Engine | 4K HEVC / HDR10 | Dolby Vision (P5 / P8.1) | AV1 (`dav1d`/SW) | Match Frame Rate & Range | TrueHD / DTS-HD → LPCM 7.1 | E-AC3 Atmos (MAT 2.0) | ASS / PGS Subtitles |
+| Player | Playback Engine | 4K HEVC / HDR10 | Dolby Vision (P5 / P8.1) | AV1 (HW on Gen 4 A19 / `dav1d` Gen 1–3) | Match Frame Rate & Range | TrueHD / DTS-HD → LPCM 7.1 | E-AC3 Atmos (MAT 2.0) | ASS / PGS Subtitles |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Infuse** | Proprietary Firecore + AVFoundation | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | **UHF** | AVPlayer + KSPlayer / VLCKit | Yes | Yes | Partial | Yes | Partial | Yes | Partial |
