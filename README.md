@@ -119,8 +119,9 @@ Before comparing apps, three **tvOS platform realities** affect *every* player a
 
 ---
 
-## 7. Reproducible Verification & Contributions
+## 7. Reproducible Verification, Interactive Tools & Contributions
 
 - See [`METHODOLOGY.md`](./METHODOLOGY.md) for the exact open CC-BY Blender & Apple HLS test streams and tvOS HUD checks.
+- **Interactive browser-local companion tools (zero uploads):** [Apple TV 4K Codec Checker](https://nativetv.app/tools/apple-tv-codec-checker/) · [NAS SMBv3 / WebDAV URL Builder](https://nativetv.app/tools/nas-smb-url-builder/) · [5-Year Media Player Cost & Family Sharing Calculator](https://nativetv.app/tools/player-cost-calculator/) · [All 16 Free Tools](https://nativetv.app/tools/).
 - Run `npm test` to validate [`data/matrix.json`](./data/matrix.json) schema integrity and factual parity against this README.
 - **Are you the developer of Infuse, UHF, iMPlayer, Swiptv, IPTVX, VidHub, SenPlayer, VLC, Kodi, Native IPTV, or another Apple TV player?** Please open a PR or Issue following [`CONTRIBUTING.md`](./CONTRIBUTING.md) so every capability and price stays current.
